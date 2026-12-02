@@ -1,0 +1,14 @@
+{
+  "task": "R09-T001",
+  "exercise": "exercises/practice/ledger",
+  "configuration": "exercises/practice/ledger/.meta/config.json",
+  "solution_used": ".meta/Ledger.example.ps1",
+  "test_file": "Ledger.tests.ps1",
+  "execution": "Temporary copy of the exercise; reference solution replaces solution only in the temporary copy.",
+  "command": [
+    "pwsh",
+    "-NoProfile",
+    "-Command",
+    "Invoke-Pester -Path ./Ledger.tests.ps1 -PassThru"
+  ]
+}
