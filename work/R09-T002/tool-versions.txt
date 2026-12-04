@@ -1,0 +1,5 @@
+Python: 3.14.7
+PowerShell: 7.7.0-preview.4
+Pester: 6.2.0
+Git: 2.54.0 (Apple Git-157)
+Operating System: macOS

@@ -1,0 +1,20 @@
+
+{
+  "task": "R09-T002",
+  "exercise": "bob",
+  "branch": "R09-T002",
+  "solution": "exercises/practice/bob/BobResponse.ps1",
+  "test": "exercises/practice/bob/BobResponse.tests.ps1",
+  "example": "exercises/practice/bob/.meta/BobResponse.example.ps1",
+  "metadata": "exercises/practice/bob/.meta/tests.toml",
+  "commands": [
+    "python3 tools/course_checks/r09-t002.py",
+    "python3 work/R09-T002/check.py"
+  ],
+  "reference_substitution": "Temporary copy only",
+  "required_anchor_cases": [
+    "Test Get-BobResponse",
+    "asking a question",
+    "shouting"
+  ]
+}
