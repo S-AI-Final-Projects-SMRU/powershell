@@ -24,3 +24,15 @@ This document records why each canonical Ledger test case is included or exclude
 - Included entries: 11
 - Excluded entries: 1
 - Exclusion reason: Explicit reimplementation relationship.
+
+## Inclusion Count Comparison
+
+| Metric | Before | After |
+|---|---:|---:|
+| Included cases | 11 | 11 |
+| Excluded cases | 1 | 1 |
+| Total cases | 12 | 12 |
+
+No inclusion or exclusion values were changed during this update.
+The changes only document the existing decisions and the
+reimplementation relationship between the selected UUIDs.
