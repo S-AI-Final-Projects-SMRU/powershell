@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "total_cases": 12,
+    "included_cases": 11,
+    "excluded_cases": 1
+  },
+  "reference_solution": {
+    "expected": {
+      "total_tests": 12,
+      "failed_tests": 0
+    },
+    "actual": {
+      "total_tests": 12,
+      "passed_tests": 12,
+      "failed_tests": 0,
+      "process_return_code": 0
+    }
+  },
+  "original_stub": {
+    "expected": {
+      "at_least_one_failure": true
+    },
+    "actual": {
+      "total_tests": 12,
+      "passed_tests": 4,
+      "failed_tests": 8,
+      "process_return_code": 1
+    }
+  },
+  "status": "passed"
+}
