@@ -1,10 +1,6 @@
-
-import difflib
 import json
 import re
-import shutil
 import sys
-import tempfile
 import tomllib
 from pathlib import Path
 
@@ -14,6 +10,9 @@ ROOT = Path(__file__).resolve().parents[2]
 EXERCISE = ROOT / "exercises" / "practice" / "bob"
 CONFIG_PATH = EXERCISE / ".meta" / "config.json"
 METADATA_PATH = EXERCISE / ".meta" / "tests.toml"
+
+EXCLUDED_UUID = "66953780-165b-4e7e-8ce3-4bcb80b6385a"
+REPLACEMENT_UUID = "2c7278ac-f955-4eb4-bf8f-e33eb4116a15"
 
 
 def check(condition, message):
@@ -65,7 +64,11 @@ def main():
         "Missing Describe block: Test Get-BobResponse"
     )
 
-    for anchor in ["asking a question", "shouting"]:
+    for anchor in [
+        "asking a question",
+        "shouting",
+        "forceful question"
+    ]:
         check(anchor in test_names, f"Missing anchor test: {anchor}")
 
     check(
@@ -84,48 +87,54 @@ def main():
     )
 
     check(
+        EXCLUDED_UUID in metadata,
+        f"Excluded UUID not found: {EXCLUDED_UUID}"
+    )
+
+    check(
+        REPLACEMENT_UUID in metadata,
+        f"Replacement UUID not found: {REPLACEMENT_UUID}"
+    )
+
+    excluded = metadata[EXCLUDED_UUID]
+    replacement = metadata[REPLACEMENT_UUID]
+
+    check(
+        excluded.get("include", True) is False,
+        "Original multiple line question case must be excluded"
+    )
+
+    check(
+        replacement.get("include", True) is True,
+        "Replacement multiple line question case must be enabled"
+    )
+
+    check(
+        replacement.get("reimplements") == EXCLUDED_UUID,
+        "Replacement does not reference the excluded UUID"
+    )
+
+    check(
+        excluded.get("description") == "multiple line question"
+        and replacement.get("description") == "multiple line question",
+        "Excluded and replacement descriptions do not match"
+    )
+
+    check(
         len(excluded_cases) == 1,
         f"Expected one excluded case, found {len(excluded_cases)}"
     )
-
-    # Compare two fresh copies of the maintained test source.
-    with tempfile.TemporaryDirectory(prefix="R09-T002-") as temp:
-        temp_root = Path(temp)
-
-        first_copy = temp_root / "copy_one" / test_file.name
-        second_copy = temp_root / "copy_two" / test_file.name
-
-        first_copy.parent.mkdir(parents=True)
-        second_copy.parent.mkdir(parents=True)
-
-        shutil.copy2(test_file, first_copy)
-        shutil.copy2(test_file, second_copy)
-
-        first_content = first_copy.read_bytes()
-        second_content = second_copy.read_bytes()
-
-        if first_content != second_content:
-            first_lines = first_content.decode("utf-8").splitlines()
-            second_lines = second_content.decode("utf-8").splitlines()
-
-            difference = difflib.unified_diff(
-                first_lines,
-                second_lines,
-                fromfile="copy_one",
-                tofile="copy_two",
-                lineterm=""
-            )
-
-            print("\n".join(difference))
-            raise AssertionError("Test source copies are different")
 
     print("Bob metadata-to-test verification passed.")
     print(f"Enabled metadata cases: {len(enabled_cases)}")
     print(f"Pester It cases: {len(test_names)}")
     print(f"Excluded metadata cases: {len(excluded_cases)}")
     print(f"Describe blocks: {len(describe_names)}")
-    print("Two fresh test-source copies are identical.")
-    print("No generated timestamp normalization required.")
+    print("Excluded/replacement UUID relationship verified.")
+    print(
+        "Generated-output comparison: not applicable; "
+        "Bob Pester tests are manually maintained."
+    )
 
 
 if __name__ == "__main__":

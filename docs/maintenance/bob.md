@@ -1,12 +1,11 @@
+
 # Bob exercise test maintenance
 
 ## Purpose
 
-This page documents how the Bob exercise test metadata relates to its maintained Pester test source.
+This document explains how the Bob exercise metadata relates to its maintained Pester tests, how the tests are maintained, and how to verify them.
 
 ## Source files
-
-The following files are involved:
 
 | File | Purpose |
 |---|---|
@@ -66,15 +65,26 @@ The `Test Get-BobResponse` Describe block contains 26 individual Pester cases.
 
 ## Important metadata relationship
 
-The three anchor checks are:
+The metadata contains 27 UUID entries. Of these, 26 are enabled and correspond to the 26 Pester `It` cases.
 
-- `Test Get-BobResponse`: the Pester Describe block.
-- `asking a question`: a Pester It case mapped to its metadata description.
-- `shouting`: a Pester It case mapped to its metadata description.
+The following UUID-to-test mappings have been verified against `.meta/tests.toml` and `BobResponse.tests.ps1`:
 
-The metadata contains 27 UUID entries. One entry is excluded and its replacement is identified through `reimplements`. Therefore, 26 enabled metadata cases correspond to the 26 Pester It cases.
+| Metadata UUID | Metadata description | Pester test |
+|---|---|---|
+| `8a2e771d-d6f1-4e3f-b6c6-b41495556e37` | asking a question | `It "asking a question"` |
+| `73a966dc-8017-47d6-bb32-cf07d1a5fcd9` | shouting | `It "shouting"` |
+| `a5193c61-4a92-4f68-93e2-f554eb385ec6` | forceful question | `It "forceful question"` |
 
-The excluded multiple-line-question case must not be counted as an additional active test.
+`Test Get-BobResponse` is the Pester `Describe` block containing all 26 individual tests. It is not a separate metadata case and therefore has no UUID mapping.
+
+### Excluded multiple-line-question case
+
+The metadata contains two entries with the description `multiple line question`:
+
+- `66953780-165b-4e7e-8ce3-4bcb80b6385a` is excluded using `include = false`.
+- `2c7278ac-f955-4eb4-bf8f-e33eb4116a15` is enabled and declares `reimplements = "66953780-165b-4e7e-8ce3-4bcb80b6385a"`.
+
+The enabled replacement is represented by the single Pester test `It "multiple line question"`. The excluded original must not be counted as an additional active test.
 
 ## Verification
 
@@ -86,10 +96,13 @@ python3 tools/course_checks/r09-t002.py
 
 This verifies that:
 
-- Every enabled metadata case has a corresponding Pester test.
-- The required anchor cases are present.
-- No duplicate Pester test names exist.
-- Two fresh copies of the maintained test source are identical.
+- Every enabled metadata description matches a Pester test name.
+- The required anchor tests are present.
+- No duplicate Pester test names or enabled metadata descriptions exist.
+- The expected excluded metadata entry is present.
+- The expected `Describe` block exists.
+
+Bob's Pester tests are manually maintained, so generated-output comparison and timestamp normalization are not applicable.
 
 Run the reference implementation verification:
 
@@ -97,13 +110,20 @@ Run the reference implementation verification:
 python3 work/R09-T002/check.py
 ```
 
-This check:
+This check should:
 
-- Creates a temporary copy of the Bob exercise, including hidden files.
-- Substitutes the reference implementation only in the temporary copy.
-- Runs the Pester tests using PowerShell.
-- Checks that at least one test executes and that no tests fail.
-- Checks the PowerShell process exit code.
-- Verifies that the original learner solution remains unchanged using a SHA-256 hash.
+- Create separate temporary copies of the Bob exercise.
+- Run the Pester tests against the unmodified learner stub and verify that at least one test fails.
+- Substitute the reference implementation only in a separate temporary copy.
+- Run the Pester tests against the reference implementation and verify that all tests pass.
+- Check Pester result markers, test counts and PowerShell process exit codes.
+- Verify that the original learner solution remains unchanged using a SHA-256 hash.
+- Write the verification results to `work/R09-T002/results.json`.
 
-The Bob Pester test file is maintained manually. No Bob-specific test-generation template or generator was found. Configlet synchronizes metadata; it does not generate the Pester test file.
+The original learner solution must remain unsolved.
+
+## Canonical source
+
+The repository metadata is maintained in `exercises/practice/bob/.meta/tests.toml`. The corresponding canonical exercise specification is maintained by Exercism in the `problem-specifications` repository.
+
+The exact pinned commit hash for the canonical specification has not yet been verified. Do not treat an unverified commit reference as authoritative.

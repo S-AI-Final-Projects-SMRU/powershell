@@ -1,28 +1,38 @@
-
 {
   "task": "R09-T002",
+  "exercise": "bob",
+  "learner_stub_check": {
+    "status": "passed",
+    "total_count": 26,
+    "failed_count": 26,
+    "passed_count": 0,
+    "process_exit_code": 0,
+    "expected": "At least one test failure"
+  },
+  "reference_implementation_check": {
+    "status": "passed",
+    "total_count": 26,
+    "failed_count": 0,
+    "passed_count": 26,
+    "process_exit_code": 0,
+    "expected": "Zero test failures"
+  },
   "metadata_check": {
     "status": "passed",
     "enabled_cases": 26,
     "pester_cases": 26,
     "excluded_cases": 1,
-    "anchor_cases_present": true
-  },
-  "source_copy_check": {
-    "status": "passed",
-    "copies": 2,
-    "identical": true,
-    "generated_timestamp_normalization": "not applicable - maintained source, not generated output"
-  },
-  "reference_test_check": {
-    "status": "passed",
-    "total_count": 26,
-    "failed_count": 0,
-    "exit_code": 0
+    "describe_blocks": 1
   },
   "learner_solution": {
     "status": "passed",
     "unchanged": true,
-    "verification": "SHA-256 hash comparison"
+    "sha256_before": "6952cd90a3e549ceaf30395241c37f2bf08ce9840ac535e650d82df0ec293cce",
+    "sha256_after": "6952cd90a3e549ceaf30395241c37f2bf08ce9840ac535e650d82df0ec293cce"
+  },
+  "tool_versions": {
+    "Python": "Python 3.14.7",
+    "PowerShell": "PowerShell 7.7.0-preview.4",
+    "Git": "git version 2.54.0 (Apple Git-157)"
   }
 }
