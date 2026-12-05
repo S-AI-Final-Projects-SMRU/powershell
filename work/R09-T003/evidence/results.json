@@ -1,0 +1,71 @@
+{
+    "task": "R09-T003",
+    "exercise": "hamming",
+    "checks": {
+        "learner_stub": {
+            "status": "passed",
+            "meaning": "The learner implementation remains unsolved.",
+            "pester": {
+                "TotalCount": 9,
+                "PassedCount": 0,
+                "FailedCount": 9,
+                "FailedTests": [
+                    "empty strands",
+                    "single letter identical strands",
+                    "single letter different strands",
+                    "long identical strands",
+                    "long different strands",
+                    "disallow first strand longer",
+                    "disallow second strand longer",
+                    "disallow left empty strand",
+                    "disallow right empty strand"
+                ]
+            }
+        },
+        "original_reference": {
+            "status": "passed",
+            "pester": {
+                "TotalCount": 9,
+                "PassedCount": 9,
+                "FailedCount": 0,
+                "FailedTests": []
+            }
+        },
+        "mutant_reference": {
+            "status": "passed",
+            "meaning": "The existing test suite rejected the deliberate mutant.",
+            "mutation": {
+                "original_condition": "if ( $first[$i] -ne $second[$i] ) {",
+                "mutant_condition": "if ( $first[$i] -eq $second[$i] ) {"
+            },
+            "diagnostic_input": {
+                "first_strand": "A",
+                "second_strand": "A",
+                "expected": 0,
+                "mutant_expected": 1,
+                "rejecting_test": "single letter identical strands",
+                "metadata_test_id": "54681314-eee2-439a-9db0-b0636c656156"
+            },
+            "expected_rejecting_test": "single letter identical strands",
+            "metadata_test_id": "54681314-eee2-439a-9db0-b0636c656156",
+            "pester": {
+                "TotalCount": 9,
+                "PassedCount": 5,
+                "FailedCount": 4,
+                "FailedTests": [
+                    "single letter identical strands",
+                    "single letter different strands",
+                    "long identical strands",
+                    "long different strands"
+                ]
+            }
+        }
+    },
+    "working_tree_protection": {
+        "status": "passed",
+        "learner_solution_unchanged": true,
+        "sha256_before": "fff8739fd7bd389bd081625ede97114ef4269ad4443749f641df1fddcc7439c4",
+        "sha256_after": "fff8739fd7bd389bd081625ede97114ef4269ad4443749f641df1fddcc7439c4"
+    },
+    "overall_status": "passed"
+}
