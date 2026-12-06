@@ -1,0 +1,15 @@
+{
+    "diagnostic_input": {
+        "first_strand": "A",
+        "second_strand": "A",
+        "expected": 0,
+        "mutant_expected": 1,
+        "rejecting_test": "single letter identical strands",
+        "metadata_test_id": "54681314-eee2-439a-9db0-b0636c656156"
+    },
+    "test_file": "HammingDifference.tests.ps1",
+    "mutation": {
+        "original_condition": "if ( $first[$i] -ne $second[$i] ) {",
+        "mutant_condition": "if ( $first[$i] -eq $second[$i] ) {"
+    }
+}
