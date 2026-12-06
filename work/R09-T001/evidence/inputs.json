@@ -1,0 +1,16 @@
+{
+  "task": "R09-T001",
+  "exercise": "exercises/practice/ledger",
+  "configuration": "exercises/practice/ledger/.meta/config.json",
+  "metadata_file": "exercises/practice/ledger/.meta/tests.toml",
+  "reference_solution": ".meta/Ledger.example.ps1",
+  "original_solution": "Ledger.ps1",
+  "test_file": "Ledger.tests.ps1",
+  "execution": "Two independent temporary copies: one uses the reference solution and the other retains the original learner stub.",
+  "command": [
+    "pwsh",
+    "-NoProfile",
+    "-Command",
+    "Invoke-Pester -Path ./Ledger.tests.ps1 -PassThru"
+  ]
+}
