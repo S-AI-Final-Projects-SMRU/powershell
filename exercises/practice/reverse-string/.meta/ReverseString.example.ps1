@@ -11,7 +11,7 @@ Function Get-ReverseString {
 
     .EXAMPLE
     Get-ReverseString "PowerShell"
-    
+
     This will return llehSrewoP
 
     .EXAMPLE
@@ -24,10 +24,14 @@ Function Get-ReverseString {
         [Parameter(Position=1, ValueFromPipeline=$true)]
         [string]$Forward
     )
-    $textElements = [Globalization.StringInfo]::GetTextElementEnumerator($Forward)
-    $graphemes = [Collections.Generic.List[String]]::new()
-    while ($textElements.MoveNext()) {
-        $graphemes.Insert(0, $textElements.GetTextElement())
+
+    $textElementEnumerator = [Globalization.StringInfo]::GetTextElementEnumerator($Forward)
+    $reversedTextElements = [Collections.Generic.List[String]]::new()
+
+    # Insert complete text elements at the front to preserve grapheme clusters.
+    while ($textElementEnumerator.MoveNext()) {
+        $reversedTextElements.Insert(0, $textElementEnumerator.GetTextElement())
     }
-    -join $graphemes
+
+    -join $reversedTextElements
 }

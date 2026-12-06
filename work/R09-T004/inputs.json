@@ -1,0 +1,22 @@
+{
+  "task": "R09-T004",
+  "exercise": "reverse-string",
+  "base_branch": "main",
+  "solution_path": "/Users/k.lalithshanmukaaditya/powershell/exercises/practice/reverse-string/ReverseString.ps1",
+  "test_path": "/Users/k.lalithshanmukaaditya/powershell/exercises/practice/reverse-string/ReverseString.tests.ps1",
+  "example_path": "/Users/k.lalithshanmukaaditya/powershell/exercises/practice/reverse-string/.meta/ReverseString.example.ps1",
+  "behavior_inputs": [
+    "",
+    "PowerShell",
+    "robot",
+    "Ramen",
+    "I'm hungry!",
+    "racecar",
+    "drawer",
+    "子猫"
+  ],
+  "enabled_optional_test": "wide characters",
+  "other_optional_tests_remain_skipped": true,
+  "learner_solution_sha256_before": "5c54b22aac5e10518bd77f7008acb1a61fe6172973477e899fe79b95205985be",
+  "baseline_reference_source": "git show main:exercises/practice/reverse-string/.meta/ReverseString.example.ps1"
+}
