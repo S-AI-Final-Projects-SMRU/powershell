@@ -1,0 +1,107 @@
+{
+  "task": "R09-T004",
+  "baseline": {
+    "pester": {
+      "summary": {
+        "TotalCount": 10,
+        "PassedCount": 8,
+        "FailedCount": 0,
+        "SkippedCount": 2
+      },
+      "return_code": 0,
+      "stdout": "\u001b[95m\n\u001b[95mRunning tests from 1 files.\u001b[0m\n\u001b[32m[+] /var/folders/rx/dh0w8n8n40z9y5v2kkj9r1p40000gn/T/r09-t004-k9f8f2hm/baseline/ReverseString.tests.ps1\u001b[0m\u001b[90m 353ms\u001b[0m\u001b[90m (10 tests)\u001b[0m\n\u001b[97mTests completed in 361ms\u001b[0m\n\u001b[32mTests Passed: 8, \u001b[0m\u001b[90mFailed: 0, \u001b[0m\u001b[93mSkipped: 2, \u001b[0m\u001b[90mInconclusive: 0, \u001b[0m\u001b[90mNotRun: 0\u001b[0m\n",
+      "stderr": ""
+    },
+    "behavior_outputs": [
+      {
+        "input": "",
+        "output": ""
+      },
+      {
+        "input": "PowerShell",
+        "output": "llehSrewoP"
+      },
+      {
+        "input": "robot",
+        "output": "tobor"
+      },
+      {
+        "input": "Ramen",
+        "output": "nemaR"
+      },
+      {
+        "input": "I'm hungry!",
+        "output": "!yrgnuh m'I"
+      },
+      {
+        "input": "racecar",
+        "output": "racecar"
+      },
+      {
+        "input": "drawer",
+        "output": "reward"
+      },
+      {
+        "input": "子猫",
+        "output": "猫子"
+      }
+    ],
+    "executed_test_count": 8
+  },
+  "updated": {
+    "pester": {
+      "summary": {
+        "TotalCount": 10,
+        "PassedCount": 8,
+        "FailedCount": 0,
+        "SkippedCount": 2
+      },
+      "return_code": 0,
+      "stdout": "\u001b[95m\n\u001b[95mRunning tests from 1 files.\u001b[0m\n\u001b[32m[+] /var/folders/rx/dh0w8n8n40z9y5v2kkj9r1p40000gn/T/r09-t004-k9f8f2hm/updated/ReverseString.tests.ps1\u001b[0m\u001b[90m 324ms\u001b[0m\u001b[90m (10 tests)\u001b[0m\n\u001b[97mTests completed in 331ms\u001b[0m\n\u001b[32mTests Passed: 8, \u001b[0m\u001b[90mFailed: 0, \u001b[0m\u001b[93mSkipped: 2, \u001b[0m\u001b[90mInconclusive: 0, \u001b[0m\u001b[90mNotRun: 0\u001b[0m\n",
+      "stderr": ""
+    },
+    "behavior_outputs": [
+      {
+        "input": "",
+        "output": ""
+      },
+      {
+        "input": "PowerShell",
+        "output": "llehSrewoP"
+      },
+      {
+        "input": "robot",
+        "output": "tobor"
+      },
+      {
+        "input": "Ramen",
+        "output": "nemaR"
+      },
+      {
+        "input": "I'm hungry!",
+        "output": "!yrgnuh m'I"
+      },
+      {
+        "input": "racecar",
+        "output": "racecar"
+      },
+      {
+        "input": "drawer",
+        "output": "reward"
+      },
+      {
+        "input": "子猫",
+        "output": "猫子"
+      }
+    ],
+    "executed_test_count": 8
+  },
+  "checks": {
+    "baseline_pester_passed": true,
+    "updated_pester_passed": true,
+    "baseline_executed_eight_cases": true,
+    "updated_executed_eight_cases": true,
+    "behavior_outputs_match": true,
+    "learner_solution_unchanged": true
+  }
+}
