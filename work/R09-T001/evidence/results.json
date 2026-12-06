@@ -1,8 +1,15 @@
 {
   "metadata": {
-    "total_cases": 12,
-    "included_cases": 11,
-    "excluded_cases": 1
+    "before": {
+      "total": 12,
+      "included": 11,
+      "excluded": 1
+    },
+    "after": {
+      "total": 12,
+      "included": 11,
+      "excluded": 1
+    }
   },
   "reference_solution": {
     "expected": {

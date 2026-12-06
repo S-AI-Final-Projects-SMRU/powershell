@@ -15,7 +15,25 @@ CONFIG_PATH = EXERCISE_DIR / ".meta" / "config.json"
 TESTS_TOML = EXERCISE_DIR / ".meta" / "tests.toml"
 EVIDENCE_DIR = REPO_ROOT / "work" / "R09-T001" / "evidence"
 
+EXCLUDED_UUID = "502c4106-0371-4e7c-a7d8-9ce33f16ccb1"
+REPLACEMENT_UUID = "9c70709f-cbbd-4b3b-b367-81d7c6101de4"
+
 EVIDENCE_DIR.mkdir(parents=True, exist_ok=True)
+
+
+def get_metadata_counts(metadata):
+    total = len(metadata)
+    included = sum(
+        1 for case in metadata.values()
+        if case.get("include", True)
+    )
+    excluded = total - included
+
+    return {
+        "total": total,
+        "included": included,
+        "excluded": excluded
+    }
 
 
 # Read the exercise configuration.
@@ -37,33 +55,83 @@ for path in (solution_path, test_path, example_path, TESTS_TOML):
     print(f"Found: {path.relative_to(REPO_ROOT)}")
 
 
-# Parse and validate the canonical test metadata.
+# Read the original metadata from the main branch.
+baseline_result = subprocess.run(
+    [
+        "git",
+        "show",
+        "main:exercises/practice/ledger/.meta/tests.toml"
+    ],
+    cwd=REPO_ROOT,
+    capture_output=True,
+    text=True,
+    check=True
+)
+
+baseline_metadata = tomllib.loads(baseline_result.stdout)
+
+
+# Read the updated canonical test metadata.
 with TESTS_TOML.open("rb") as file:
     test_cases = tomllib.load(file)
 
-included_count = sum(
-    1 for case in test_cases.values()
-    if case.get("include", True)
+
+# Calculate original and updated metadata counts.
+before_counts = get_metadata_counts(baseline_metadata)
+after_counts = get_metadata_counts(test_cases)
+
+
+# Verify that the selected UUIDs exist in both versions.
+for uuid in (EXCLUDED_UUID, REPLACEMENT_UUID):
+    assert uuid in baseline_metadata, (
+        f"UUID {uuid} is missing from main metadata."
+    )
+    assert uuid in test_cases, (
+        f"UUID {uuid} is missing from updated metadata."
+    )
+
+
+# Verify that every selected UUID has a non-empty rationale.
+for uuid in (EXCLUDED_UUID, REPLACEMENT_UUID):
+    rationale = test_cases[uuid].get("comment")
+
+    assert isinstance(rationale, str) and rationale.strip(), (
+        f"UUID {uuid} must have a non-empty comment rationale."
+    )
+
+
+# Verify the exclusion and replacement relationship.
+assert test_cases[EXCLUDED_UUID].get("include") is False, (
+    "The original duplicate case must be excluded."
 )
 
-excluded_count = sum(
-    1 for case in test_cases.values()
-    if not case.get("include", True)
-)
-assert len(test_cases) == 12, (
-    f"Expected 12 total cases, found {len(test_cases)}"
-)
-assert included_count == 11, (
-    f"Expected 11 included cases, found {included_count}"
+assert test_cases[REPLACEMENT_UUID].get("include", True) is True, (
+    "The replacement case must remain included."
 )
 
-assert excluded_count == 1, (
-    f"Expected 1 excluded case, found {excluded_count}"
+assert test_cases[REPLACEMENT_UUID].get("reimplements") == EXCLUDED_UUID, (
+    "The replacement case must identify the excluded UUID it reimplements."
+)
+
+
+# Verify that the metadata counts match the main branch baseline.
+# Main already contains this exclusion and replacement relationship.
+assert after_counts["total"] == before_counts["total"], (
+    "The total number of metadata cases changed."
+)
+
+assert after_counts["included"] == before_counts["included"], (
+    "The number of included cases differs from main."
+)
+
+assert after_counts["excluded"] == before_counts["excluded"], (
+    "The number of excluded cases differs from main."
 )
 
 print("\nMetadata validation passed.")
-print(f"Included cases: {included_count}")
-print(f"Excluded cases: {excluded_count}")
+print(f"Before: {before_counts}")
+print(f"After:  {after_counts}")
+print("Both selected UUIDs have non-empty rationales.")
 
 
 # Calculate paths relative to the exercise directory.
@@ -223,9 +291,8 @@ pester_version = subprocess.run(
 # Save expected and actual results.
 results = {
     "metadata": {
-        "total_cases": len(test_cases),
-        "included_cases": included_count,
-        "excluded_cases": excluded_count
+        "before": before_counts,
+        "after": after_counts
     },
     "reference_solution": {
         "expected": {
@@ -245,8 +312,9 @@ results = {
         and reference_result["failed_tests"] == 0
         and reference_result["process_return_code"] == 0
         and stub_result["failed_tests"] > 0
-        and included_count == 11
-        and excluded_count == 1
+        and after_counts["total"] == before_counts["total"]
+        and after_counts["included"] == before_counts["included"]
+        and after_counts["excluded"] == before_counts["excluded"]
     ) else "failed"
 }
 
@@ -286,8 +354,9 @@ assert stub_result["failed_tests"] > 0, (
     "Original learner stub unexpectedly passed every test."
 )
 
-assert included_count == 11
-assert excluded_count == 1
+assert results["status"] == "passed", (
+    "One or more checker validations failed."
+)
 
 print("\nAll checker validations passed.")
 print(
@@ -298,5 +367,6 @@ print(
     f"Original stub: {stub_result['passed_tests']} passed, "
     f"{stub_result['failed_tests']} failed."
 )
-print(f"Metadata: {included_count} included, {excluded_count} excluded.")
+print(f"Metadata before: {before_counts}")
+print(f"Metadata after: {after_counts}")
 print("All evidence files generated successfully.")
