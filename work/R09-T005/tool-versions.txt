@@ -1,0 +1,4 @@
+Python: 3.14.7
+Platform: macOS-27.2.1-arm64-arm-64bit-Mach-O
+PowerShell: PowerShell 7.7.0-preview.4
+Pester: 6.2.0
