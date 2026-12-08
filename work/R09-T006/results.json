@@ -1,0 +1,23 @@
+{
+  "exercise": "flower-field",
+  "expected_test_count": 15,
+  "runs": [
+    {
+      "implementation": "reference",
+      "return_code": 0,
+      "passed_count": 15,
+      "failed_count": 0,
+      "total_count": 15,
+      "expected_test_count": 15
+    },
+    {
+      "implementation": "alternative",
+      "return_code": 0,
+      "passed_count": 15,
+      "failed_count": 0,
+      "total_count": 15,
+      "expected_test_count": 15
+    }
+  ],
+  "all_checks_passed": true
+}
