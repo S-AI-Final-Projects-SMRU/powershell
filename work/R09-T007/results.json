@@ -1,0 +1,37 @@
+{
+    "status": "PASSED",
+    "checks": {
+        "pester": {
+            "return_code": 0,
+            "total_count": 14,
+            "passed_count": 14,
+            "failed_count": 0,
+            "expected_total_count": 14
+        },
+        "explicit_return": {
+            "return_code": 0,
+            "expected": [
+                "perfect"
+            ],
+            "actual": [
+                "perfect"
+            ],
+            "passed": true,
+            "stderr": ""
+        },
+        "accidental_extra_output": {
+            "return_code": 0,
+            "expected": [
+                "Checking number...",
+                "perfect"
+            ],
+            "actual": [
+                "Checking number...",
+                "perfect"
+            ],
+            "passed": true,
+            "stderr": ""
+        }
+    },
+    "errors": []
+}

@@ -1,0 +1,24 @@
+{
+    "exercise": "perfect-numbers",
+    "solution_path": "exercises/practice/perfect-numbers/PerfectNumbers.ps1",
+    "test_path": "exercises/practice/perfect-numbers/PerfectNumbers.tests.ps1",
+    "example_path": "exercises/practice/perfect-numbers/.meta/PerfectNumbers.example.ps1",
+    "reference_replacement": true,
+    "expected_test_count": 14,
+    "pester_command": "Invoke-Pester -Path <test-path> -PassThru",
+    "micro_examples": {
+        "explicit_return": {
+            "code": "\nfunction Get-Classification {\n    return \"perfect\"\n}\n\n$result = Get-Classification\nWrite-Output $result\n",
+            "expected_output": [
+                "perfect"
+            ]
+        },
+        "accidental_extra_output": {
+            "code": "\nfunction Get-Classification {\n    \"Checking number...\"\n    return \"perfect\"\n}\n\n$result = Get-Classification\n$result\n",
+            "expected_output": [
+                "Checking number...",
+                "perfect"
+            ]
+        }
+    }
+}
