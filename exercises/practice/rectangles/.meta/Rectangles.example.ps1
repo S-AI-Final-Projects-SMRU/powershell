@@ -1,3 +1,27 @@
+# Complexity analysis:
+# R = number of input rows, C = characters per row,
+# H = number of extracted horizontal edges.
+#
+# ExtractEdge examines every character. For each '+' it checks possible
+# horizontal substrings. Substring construction and regex matching can
+# inspect up to O(C) characters per candidate, giving O(R*C^3).
+#
+# For vertical edges, each '+' starts a downward scan. Repeated string
+# concatenation and regex matching can inspect up to O(R) characters
+# per candidate, giving O(C*R^3).
+#
+# HorizontalEdges uses array += for every discovered edge. Repeated
+# array copying can therefore cost O(H^2).
+#
+# CountRectangle examines at most H*(H-1)/2 pairs of horizontal edges.
+# Each pair checks matching endpoints and looks up two vertical edges,
+# giving O(H^2) expected work for the pair checks.
+#
+# Overall upper bound: O(R*C^3 + C*R^3 + H^2).
+# This assumes regex matching is linear in the inspected string length
+# and vertical-edge hashtable lookups take expected constant time.
+# Actual elapsed time also depends on PowerShell and runtime overhead.
+
 Function Get-Rectangles() {
     <#
     .SYNOPSIS
@@ -13,7 +37,7 @@ Function Get-Rectangles() {
     .PARAMETER Strings
     An array of string that represent an ASCII diagram.
     You may assume that the input is always a proper rectangle (every string in the array has equal length).
-    
+
     .EXAMPLE
     $diagram = @(
         "+-+-+",

@@ -1,0 +1,63 @@
+{
+  "input_size_definition": "Input size is measured in rectangular cells. A grid with r cell rows and c cell columns contains 2r+1 character rows and 2c+1 characters per row.",
+  "repetitions": 5,
+  "cases": [
+    {
+      "name": "2x2 cell grid",
+      "cell_rows": 2,
+      "cell_columns": 2,
+      "character_rows": 5,
+      "character_columns": 5,
+      "strings": [
+        "+-+-+",
+        "| | |",
+        "+-+-+",
+        "| | |",
+        "+-+-+"
+      ],
+      "expected_rectangles": 9
+    },
+    {
+      "name": "4x4 cell grid",
+      "cell_rows": 4,
+      "cell_columns": 4,
+      "character_rows": 9,
+      "character_columns": 9,
+      "strings": [
+        "+-+-+-+-+",
+        "| | | | |",
+        "+-+-+-+-+",
+        "| | | | |",
+        "+-+-+-+-+",
+        "| | | | |",
+        "+-+-+-+-+",
+        "| | | | |",
+        "+-+-+-+-+"
+      ],
+      "expected_rectangles": 100
+    },
+    {
+      "name": "6x6 cell grid",
+      "cell_rows": 6,
+      "cell_columns": 6,
+      "character_rows": 13,
+      "character_columns": 13,
+      "strings": [
+        "+-+-+-+-+-+-+",
+        "| | | | | | |",
+        "+-+-+-+-+-+-+",
+        "| | | | | | |",
+        "+-+-+-+-+-+-+",
+        "| | | | | | |",
+        "+-+-+-+-+-+-+",
+        "| | | | | | |",
+        "+-+-+-+-+-+-+",
+        "| | | | | | |",
+        "+-+-+-+-+-+-+",
+        "| | | | | | |",
+        "+-+-+-+-+-+-+"
+      ],
+      "expected_rectangles": 441
+    }
+  ]
+}
