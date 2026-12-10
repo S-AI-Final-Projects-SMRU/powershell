@@ -1,0 +1,16 @@
+{
+  "exercise": "flower-field",
+  "configuration": "exercises/practice/flower-field/.meta/config.json",
+  "solution_path": "FlowerField.ps1",
+  "test_path": "FlowerField.tests.ps1",
+  "reference_path": ".meta/FlowerField.example.ps1",
+  "alternative_path": "work/R09-T006/FlowerField.alternative.ps1",
+  "expected_test_count": 15,
+  "implementations": [
+    "reference",
+    "alternative"
+  ],
+  "test_command": "Invoke-Pester -Path <test-file> -PassThru",
+  "temporary_copies_include_hidden_files": true,
+  "working_tree_solution_is_modified": false
+}
