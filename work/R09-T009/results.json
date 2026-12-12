@@ -1,0 +1,37 @@
+
+{
+  "task": "R09-T009",
+  "overall_status": "PASSED",
+  "scenarios": [
+    {
+      "name": "SUCCESS",
+      "expected": "Reference solution passes all tests",
+      "total_count": 11,
+      "failed_count": 0,
+      "exit_code": 0,
+      "status": "PASSED"
+    },
+    {
+      "name": "DELIBERATE FAILURE",
+      "expected": "Incorrect reference solution causes test failures",
+      "total_count": 11,
+      "failed_count": 11,
+      "exit_code": 1,
+      "status": "PASSED"
+    },
+    {
+      "name": "ZERO TESTS",
+      "expected": "Empty test selection is rejected",
+      "total_count": 0,
+      "failed_count": 0,
+      "exit_code": 1,
+      "status": "PASSED"
+    }
+  ],
+  "integrity_checks": {
+    "original_learner_solution_unchanged": true,
+    "scenario_learner_solutions_unchanged": true,
+    "temporary_directories_cleaned": true
+  },
+  "final_result": "All three automated scenarios passed."
+}
