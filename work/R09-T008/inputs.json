@@ -1,0 +1,11 @@
+{
+  "task": "R09-T008",
+  "exercise": "largest-series-product",
+  "configuration_command": "python3 tools/course_checks/r09-t008.py",
+  "reference_validation_command": "python3 work/R09-T008/check.py",
+  "configuration": "exercises/practice/largest-series-product/.meta/config.json",
+  "metadata": "exercises/practice/largest-series-product/.meta/tests.toml",
+  "test_file": "exercises/practice/largest-series-product/LargestSeriesProduct.tests.ps1",
+  "reference_file": "exercises/practice/largest-series-product/.meta/LargestSeriesProduct.example.ps1",
+  "validation_method": "Temporary exercise copy with the configured reference implementation replacing the learner solution"
+}
