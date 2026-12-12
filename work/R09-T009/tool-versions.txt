@@ -1,0 +1,16 @@
+Task: R09-T009
+Exercise: grains
+
+Python: 3.14.7
+PowerShell: 7.7.0-preview.4
+Pester: 6.2.0
+Platform: macOS (Apple Silicon, arm64)
+
+Runner: tools/course_checks/r09-t009.py
+Automated checker: work/R09-T009/check.py
+
+Validation command:
+python3 work/R09-T009/check.py
+
+Result:
+All three automated scenarios passed.

@@ -1,0 +1,23 @@
+
+{
+  "task": "R09-T009",
+  "exercise": "exercises/practice/grains",
+  "runner": "tools/course_checks/r09-t009.py",
+  "automated_checker": "work/R09-T009/check.py",
+  "configuration": "exercises/practice/grains/.meta/config.json",
+  "configured_files": {
+    "solution": "Grains.ps1",
+    "test": "Grains.tests.ps1",
+    "example": ".meta/Grains.example.ps1"
+  },
+  "commands": [
+    "python3 tools/course_checks/r09-t009.py",
+    "python3 work/R09-T009/check.py"
+  ],
+  "scenarios": [
+    "Reference solution succeeds",
+    "Deliberately incorrect reference solution fails",
+    "Empty test selection is rejected"
+  ],
+  "protection": "SHA-256 hashes verify that learner solutions remain unchanged."
+}
