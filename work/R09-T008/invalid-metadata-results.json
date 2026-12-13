@@ -1,0 +1,26 @@
+[
+  {
+    "fixture": "missing_example_file",
+    "expected_error": "Missing example file: MissingExample.ps1",
+    "actual_errors": [
+      "Missing example file: MissingExample.ps1"
+    ],
+    "status": "passed"
+  },
+  {
+    "fixture": "missing_test_file",
+    "expected_error": "Missing test file: MissingTests.ps1",
+    "actual_errors": [
+      "Missing test file: MissingTests.ps1"
+    ],
+    "status": "passed"
+  },
+  {
+    "fixture": "path_outside_exercise",
+    "expected_error": "Unsafe path under 'example': ../outside-example.ps1",
+    "actual_errors": [
+      "Unsafe path under 'example': ../outside-example.ps1"
+    ],
+    "status": "passed"
+  }
+]

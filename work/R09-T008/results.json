@@ -1,45 +1,51 @@
 {
   "task": "R09-T008",
   "exercise": "largest-series-product",
-  "configuration_validation": {
-    "expected": "All configured files exist and remain inside the exercise directory",
-    "actual": "All configured files exist and remain inside the exercise directory",
+  "real_configuration": {
+    "actual_errors": [],
     "status": "passed"
   },
-  "invalid_configuration_checks": {
-    "missing_reference_file": "detected",
-    "missing_test_file": "detected",
-    "parent_directory_traversal": "rejected",
-    "status": "passed"
-  },
-  "reference_validation": {
-    "expected_tests": 13,
-    "actual_tests": 13,
-    "expected_failures": 0,
-    "actual_failures": 0,
-    "status": "passed"
-  },
-  "metadata_coverage": {
-    "status": "review_required",
-    "missing_descriptions": [
-      "reports 1 for empty string and empty product (0 span)",
-      "reports 1 for nonempty string and empty product (0 span)"
-    ]
-  },
-  "zero_span_reference_behavior": {
-    "empty_digits_span_zero": {
-      "metadata_expected": 1,
-      "reference_actual": 1
+  "invalid_metadata_fixtures": [
+    {
+      "fixture": "missing_example_file",
+      "expected_error": "Missing example file: MissingExample.ps1",
+      "actual_errors": [
+        "Missing example file: MissingExample.ps1"
+      ],
+      "status": "passed"
     },
-    "digits_123_span_zero": {
-      "metadata_expected": 1,
-      "reference_actual": 6
+    {
+      "fixture": "missing_test_file",
+      "expected_error": "Missing test file: MissingTests.ps1",
+      "actual_errors": [
+        "Missing test file: MissingTests.ps1"
+      ],
+      "status": "passed"
+    },
+    {
+      "fixture": "path_outside_exercise",
+      "expected_error": "Unsafe path under 'example': ../outside-example.ps1",
+      "actual_errors": [
+        "Unsafe path under 'example': ../outside-example.ps1"
+      ],
+      "status": "passed"
     }
+  ],
+  "reference_validation": {
+    "process_exit_code": 0,
+    "total_tests": 13,
+    "failed_tests": 0,
+    "named_cases": {
+      "finds the largest product if span equals length": {
+        "reported": true,
+        "passed": true
+      },
+      "can find the largest product of 2 with numbers in order": {
+        "reported": true,
+        "passed": true
+      }
+    },
+    "output": "\u001b[95mPester v6.2.0\u001b[0m\n\u001b[95m\n\u001b[95mRunning tests from 1 files.\u001b[0m\n\u001b[95m\n\u001b[95mRunning tests from '/var/folders/rx/dh0w8n8n40z9y5v2kkj9r1p40000gn/T/r09-t008-dx7vw8oo/largest-series-product/LargestSeriesProduct.tests.ps1'\u001b[0m\n\u001b[92mDescribing Test LargestSeriesProduct Cases\u001b[0m\n\u001b[96m Context Passing tests\u001b[0m\n\u001b[32m   [+] finds the largest product if span equals length\u001b[0m\u001b[90m 53ms\u001b[0m\n\u001b[32m   [+] can find the largest product of 2 with numbers in order\u001b[0m\u001b[90m 4ms\u001b[0m\n\u001b[32m   [+] can find the largest product of 2\u001b[0m\u001b[90m 2ms\u001b[0m\n\u001b[32m   [+] can find the largest product of 3 with numbers in order\u001b[0m\u001b[90m 2ms\u001b[0m\n\u001b[32m   [+] can find the largest product of 3\u001b[0m\u001b[90m 2ms\u001b[0m\n\u001b[32m   [+] can find the largest product of 5 with numbers in order\u001b[0m\u001b[90m 3ms\u001b[0m\n\u001b[32m   [+] can get the largest product of a big number\u001b[0m\u001b[90m 7ms\u001b[0m\n\u001b[32m   [+] reports zero if the only digits are zero\u001b[0m\u001b[90m 2ms\u001b[0m\n\u001b[32m   [+] reports zero if all spans include zero\u001b[0m\u001b[90m 2ms\u001b[0m\n\u001b[96m Context Invalid Inputs\u001b[0m\n\u001b[32m   [+] rejects span longer than string length\u001b[0m\u001b[90m 87ms\u001b[0m\n\u001b[32m   [+] rejects empty string and nonzero span\u001b[0m\u001b[90m 6ms\u001b[0m\n\u001b[32m   [+] rejects invalid character in digits\u001b[0m\u001b[90m 9ms\u001b[0m\n\u001b[32m   [+] rejects negative span\u001b[0m\u001b[90m 19ms\u001b[0m\n\u001b[97mTests completed in 511ms\u001b[0m\n\u001b[32mTests Passed: 13, \u001b[0m\u001b[90mFailed: 0, \u001b[0m\u001b[90mSkipped: 0, \u001b[0m\u001b[90mInconclusive: 0, \u001b[0m\u001b[90mNotRun: 0\u001b[0m\nTOTAL_COUNT=13\nFAILED_COUNT=0\n\n"
   },
-  "working_tree_protection": {
-    "learner_solution_modified": false,
-    "generated_tests_modified": false,
-    "reference_implementation_modified": false,
-    "metadata_modified": false
-  }
+  "overall_status": "passed"
 }
